@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --uemf-blue: #005696;
+    --uemf-blue-rgb: 0, 86, 150;
+    --uemf-green: #63C95B;
+}
+
+@layer components {
+    .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold shadow-sm transition focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 whitespace-nowrap; }
+    .btn-primary { @apply btn bg-brand-700 text-white hover:bg-brand-800 focus:ring-brand-500; }
+    .btn-secondary { @apply btn bg-white text-slate-700 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus:ring-brand-500; }
+    .btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500; }
+    .btn-success { @apply btn bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500; }
+    .btn-sm { @apply px-2.5 py-1.5 text-xs; }
+
+    .input { @apply block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500; }
+    .label { @apply block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1; }
+    .card { @apply rounded-xl bg-white shadow-sm ring-1 ring-slate-200; }
+    .badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ring-black/5; }
+
+    .data-table { @apply min-w-full text-[13px] border-separate border-spacing-0; }
+    .data-table thead th { @apply sticky top-0 z-20 border-b border-r border-slate-300 px-2.5 py-2 text-left text-[11px] font-bold uppercase leading-tight tracking-wide align-bottom; }
+    .data-table tbody td { @apply border-b border-r border-slate-100 px-2.5 py-1.5 whitespace-nowrap; }
+    .data-table tbody tr:hover td { @apply bg-brand-50; }
+    .data-table tfoot td { @apply sticky bottom-0 z-20 border-t-2 border-slate-400 bg-slate-100 px-2.5 py-2 font-bold whitespace-nowrap; }
+    .sticky-col-1 { @apply sticky left-0 z-10 bg-white; }
+    .sticky-col-2 { @apply sticky z-10 bg-white shadow-[2px_0_0_0_rgb(203_213_225)]; left: var(--col1-w, 92px); }
+    thead .sticky-col-1, thead .sticky-col-2 { @apply z-30; }
+    tfoot .sticky-col-1, tfoot .sticky-col-2 { @apply z-30 bg-slate-100; }
+}
+
+[x-cloak] { display: none !important; }
+
+.data-table .sticky-col-1 { width: 92px; min-width: 92px; max-width: 92px; }
